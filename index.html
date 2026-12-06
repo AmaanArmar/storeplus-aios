@@ -1,0 +1,489 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login &amp; Role Selection — StorePulse AI OS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ce396d9dc8314371===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0B0F17',
+        'on-surface': '#F1F5F9',
+        'surface-container': '#131A26',
+        'on-surface-container': '#F1F5F9',
+        'surface-elevated': '#1A2333',
+        'on-surface-elevated': '#F8FAFC',
+        'surface-muted': '#1E293B',
+        'on-surface-muted': '#94A3B8',
+        'outline': '#334155',
+        'outline-variant': '#222C3E',
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-accent': '#6366F1',
+        'on-primary-accent': '#05070B',
+        'primary-container': '#1E1B4B',
+        'on-primary-container': '#E0E7FF',
+        'indigo-glow': '#4F46E5',
+        'success': '#10B981',
+        'on-success': '#0B0F17',
+        'success-container': '#064E3B',
+        'on-success-container': '#A7F3D0',
+        'warning': '#F59E0B',
+        'on-warning': '#0B0F17',
+        'warning-container': '#451A03',
+        'on-warning-container': '#FDE68A',
+        'danger': '#F43F5E',
+        'on-danger': '#0B0F17',
+        'danger-container': '#4C0519',
+        'on-danger-container': '#FECDD3',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Display:wght@600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col" style="background-image: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(79, 70, 229, 0.22), transparent 70%);" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 border-b border-outline-variant bg-surface/90 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-4 sm:px-page-margin h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-md bg-primary flex items-center justify-center text-on-primary shadow-sm">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bolt</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface tracking-tight whitespace-nowrap">StorePulse AI OS</span>
+            <span id="nav-role-pill" data-component-id="badge-role" data-component-type="badge" data-component-variant="status" class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full bg-primary-container border border-primary/40 text-on-primary-container">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Customer</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button id="sync-status-btn" type="button" data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container border border-success/30 transition-colors duration-state-change whitespace-nowrap" title="Click to cycle offline-first sync state">
+            <span id="sync-dot" class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+            <span id="sync-label" data-design-text-token="label-md" class="font-label text-label-md">Synced</span>
+          </button>
+
+          <button id="nav-switch-role-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" aria-label="Switch role" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-elevated text-on-surface border border-outline-variant hover:border-outline hover:bg-surface-muted transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">swap_horiz</span>
+            <span id="nav-switch-label" data-design-text-token="label-md" class="hidden sm:inline font-label text-label-md">Switch to Owner</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex items-center justify-center px-4 sm:px-page-margin py-section">
+      <div class="w-full max-w-2xl flex flex-col gap-gutter-xl">
+
+        <!-- Step 1: Side-by-Side Role Choice View -->
+        <section id="role-choice-view" class="flex flex-col gap-gutter-xl">
+          <div class="text-center flex flex-col gap-2">
+            <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile sm:text-display-lg text-on-surface text-balance">
+              Sign in to StorePulse
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+              Select your workspace role to continue. Cached data syncs automatically when connected.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg items-stretch">
+            <!-- LEFT: Customer Role Card -->
+            <button id="choose-customer-btn" type="button" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="h-full text-left bg-surface-container border border-outline-variant rounded-lg p-gutter-xl shadow-lg hover:bg-surface-elevated hover:border-primary-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-accent transition-colors duration-state-change flex flex-col justify-between gap-gutter-lg cursor-pointer">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="w-11 h-11 rounded-md bg-primary-container border border-primary/40 flex items-center justify-center text-on-primary-container">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">shopping_bag</span>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Customer</h2>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+                    Browse products, place offline-ready orders, and chat with AI voice support.
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-md border-t border-outline-variant text-on-primary-container">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Customer Login / Register</span>
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+              </div>
+            </button>
+
+            <!-- RIGHT: Shop Owner Role Card -->
+            <button id="choose-owner-btn" type="button" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="h-full text-left bg-surface-container border border-outline-variant rounded-lg p-gutter-xl shadow-lg hover:bg-surface-elevated hover:border-primary-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-accent transition-colors duration-state-change flex flex-col justify-between gap-gutter-lg cursor-pointer">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="w-11 h-11 rounded-md bg-primary-container border border-primary/40 flex items-center justify-center text-on-primary-container">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">storefront</span>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Shop Owner</h2>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+                    Track net profit, manage inventory, model break-even math, and generate ad scripts.
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-md border-t border-outline-variant text-on-primary-container">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Shop Owner Login</span>
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <!-- Step 2A: Customer Login / Register View (ONLY Customer) -->
+        <section id="customer-view" class="hidden w-full max-w-lg mx-auto flex-col gap-gutter-xl">
+          <div class="flex items-center justify-between gap-3">
+            <button id="back-from-customer-btn" data-component-id="button-back" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-elevated text-on-surface border border-outline-variant hover:border-outline hover:bg-surface-muted transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Back to Role Choice</span>
+            </button>
+
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-primary-container border border-primary/40 text-on-primary-container">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Customer Portal</span>
+            </span>
+          </div>
+
+          <div data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline-variant rounded-lg p-gutter-xl shadow-xl flex flex-col gap-gutter-xl">
+            <header class="flex flex-col gap-1">
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Customer Sign In</h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+                Sign in or create a new customer account.
+              </p>
+            </header>
+
+            <!-- Sign In vs Create Account Mode -->
+            <div role="tablist" aria-label="Customer auth mode" class="flex p-1 rounded-md bg-surface border border-outline-variant gap-1">
+              <button role="tab" id="cust-mode-signin" aria-selected="true" type="button" class="flex-1 px-3 py-2 rounded bg-primary text-on-primary transition-colors duration-state-change text-center whitespace-nowrap">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Sign In</span>
+              </button>
+              <button role="tab" id="cust-mode-register" aria-selected="false" type="button" class="flex-1 px-3 py-2 rounded text-on-surface-muted hover:text-on-surface transition-colors duration-state-change text-center whitespace-nowrap">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Create Account</span>
+              </button>
+            </div>
+
+            <form id="customer-auth-form" class="flex flex-col gap-gutter-lg">
+              <label id="cust-name-field" data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="hidden flex-col gap-1.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Full Name</span>
+                <input type="text" placeholder="Maya Lin" class="w-full rounded bg-surface border border-outline-variant px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder-on-surface-muted focus:border-primary-accent focus:ring-1 focus:ring-primary-accent focus:outline-none">
+              </label>
+
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Email address</span>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined absolute left-3 text-on-surface-muted pointer-events-none" aria-hidden="true">mail</span>
+                  <input type="email" value="maya.lin@nordicmail.io" placeholder="you@example.com" inputmode="email" class="w-full rounded bg-surface border border-outline-variant pl-10 pr-3.5 py-2.5 font-body text-body-md text-on-surface placeholder-on-surface-muted focus:border-primary-accent focus:ring-1 focus:ring-primary-accent focus:outline-none">
+                </div>
+              </label>
+
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Password</span>
+                  <a href="#forgot" data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container hover:underline">Forgot password?</a>
+                </div>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined absolute left-3 text-on-surface-muted pointer-events-none" aria-hidden="true">lock</span>
+                  <input id="customer-password" type="password" value="••••••••••••" autocomplete="current-password" class="w-full rounded bg-surface border border-outline-variant pl-10 pr-10 py-2.5 font-body text-body-md text-on-surface placeholder-on-surface-muted focus:border-primary-accent focus:ring-1 focus:ring-primary-accent focus:outline-none">
+                  <button type="button" data-toggle-pw="customer-password" aria-label="Toggle password visibility" class="absolute right-2.5 text-on-surface-muted hover:text-on-surface p-1">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                  </button>
+                </div>
+              </label>
+
+              <button id="customer-submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full mt-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-accent hover:text-on-primary-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-accent transition-colors duration-state-change">
+                <span id="customer-submit-label" data-design-text-token="label-lg" class="font-label text-label-lg">Continue to Storefront</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Once-per-account Onboarding Attribution Card (for new customer accounts) -->
+          <div id="onboarding-card" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="hidden bg-surface-container border border-outline-variant rounded-lg p-gutter-xl shadow-lg flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-3">
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">How did you hear about us?</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+                  Asked once per new customer account.
+                </p>
+              </div>
+              <button id="skip-onboarding-btn" type="button" class="text-on-surface-muted hover:text-on-surface px-2 py-1 rounded transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Skip</span>
+                  </button>
+            </header>
+
+            <div id="onboarding-chips" class="flex flex-wrap gap-2">
+              <button type="button" data-source="YouTube" class="survey-chip px-3 py-1.5 rounded-full bg-surface border border-outline-variant text-on-surface hover:border-primary-accent hover:bg-surface-elevated transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">YouTube</span>
+              </button>
+              <button type="button" data-source="Instagram" class="survey-chip px-3 py-1.5 rounded-full bg-surface border border-outline-variant text-on-surface hover:border-primary-accent hover:bg-surface-elevated transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Instagram</span>
+              </button>
+              <button type="button" data-source="Google" class="survey-chip px-3 py-1.5 rounded-full bg-surface border border-outline-variant text-on-surface hover:border-primary-accent hover:bg-surface-elevated transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Google</span>
+              </button>
+              <button type="button" data-source="Friend / WhatsApp" class="survey-chip px-3 py-1.5 rounded-full bg-surface border border-outline-variant text-on-surface hover:border-primary-accent hover:bg-surface-elevated transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Friend / WhatsApp</span>
+              </button>
+              <button type="button" data-source="Other" class="survey-chip px-3 py-1.5 rounded-full bg-surface border border-outline-variant text-on-surface hover:border-primary-accent hover:bg-surface-elevated transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Other</span>
+              </button>
+            </div>
+
+            <p id="onboarding-status" class="hidden font-body text-body-sm text-success"></p>
+          </div>
+        </section>
+
+        <!-- Step 2B: Shop Owner Login View (ONLY Shop Owner) -->
+        <section id="owner-view" class="hidden w-full max-w-lg mx-auto flex-col gap-gutter-xl">
+          <div class="flex items-center justify-between gap-3">
+            <button id="back-from-owner-btn" data-component-id="button-back" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-elevated text-on-surface border border-outline-variant hover:border-outline hover:bg-surface-muted transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Back to Role Choice</span>
+            </button>
+
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-primary-container border border-primary/40 text-on-primary-container">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Shop Owner Portal</span>
+            </span>
+          </div>
+
+          <div data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline-variant rounded-lg p-gutter-xl shadow-xl flex flex-col gap-gutter-xl">
+            <header class="flex flex-col gap-1">
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Shop Owner Sign In</h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+                Access inventory, break-even analytics, customer channels, and AI ad tools.
+              </p>
+            </header>
+
+            <form id="owner-auth-form" class="flex flex-col gap-gutter-lg">
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Owner Email</span>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined absolute left-3 text-on-surface-muted pointer-events-none" aria-hidden="true">storefront</span>
+                  <input id="owner-email" type="email" value="" placeholder="owner@yourstore.com" inputmode="email" class="w-full rounded bg-surface border border-outline-variant pl-10 pr-3.5 py-2.5 font-body text-body-md text-on-surface placeholder-on-surface-muted focus:border-primary-accent focus:ring-1 focus:ring-primary-accent focus:outline-none">
+                </div>
+              </label>
+
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Password / Passkey</span>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined absolute left-3 text-on-surface-muted pointer-events-none" aria-hidden="true">key</span>
+                  <input id="owner-password" type="password" value="" placeholder="Enter owner password" autocomplete="current-password" class="w-full rounded bg-surface border border-outline-variant pl-10 pr-10 py-2.5 font-body text-body-md text-on-surface placeholder-on-surface-muted focus:border-primary-accent focus:ring-1 focus:ring-primary-accent focus:outline-none">
+                  <button type="button" data-toggle-pw="owner-password" aria-label="Toggle owner password visibility" class="absolute right-2.5 text-on-surface-muted hover:text-on-surface p-1">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                  </button>
+                </div>
+              </label>
+
+              <button id="owner-submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full mt-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-accent hover:text-on-primary-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-accent transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Open Owner Command Center</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </button>
+            </form>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const roleChoiceView = document.getElementById('role-choice-view');
+      const customerView = document.getElementById('customer-view');
+      const ownerView = document.getElementById('owner-view');
+      const rolePill = document.getElementById('nav-role-pill');
+      const rolePillText = rolePill ? rolePill.querySelector('span') : null;
+      const switchRoleBtn = document.getElementById('nav-switch-role-btn');
+      const switchRoleLabel = document.getElementById('nav-switch-label');
+
+      const custModeSignin = document.getElementById('cust-mode-signin');
+      const custModeRegister = document.getElementById('cust-mode-register');
+      const custNameField = document.getElementById('cust-name-field');
+      const custSubmitLabel = document.getElementById('customer-submit-label');
+      const custSubmitBtn = document.getElementById('customer-submit-btn');
+
+      const onboardingCard = document.getElementById('onboarding-card');
+      const onboardingStatus = document.getElementById('onboarding-status');
+      const skipOnboardingBtn = document.getElementById('skip-onboarding-btn');
+      const surveyChips = document.querySelectorAll('.survey-chip');
+
+      let currentRole = 'customer';
+      let isRegisterMode = false;
+
+      function setRolePill(role) {
+        currentRole = role;
+        if (rolePillText) rolePillText.textContent = role === 'owner' ? 'Shop Owner' : 'Customer';
+        if (switchRoleLabel) {
+          switchRoleLabel.textContent = role === 'owner' ? 'Switch to Customer' : 'Switch to Owner';
+        }
+      }
+
+      function showView(viewName) {
+        roleChoiceView.classList.add('hidden');
+        customerView.classList.add('hidden');
+        customerView.classList.remove('flex');
+        ownerView.classList.add('hidden');
+        ownerView.classList.remove('flex');
+
+        if (viewName === 'customer') {
+          setRolePill('customer');
+          customerView.classList.remove('hidden');
+          customerView.classList.add('flex');
+        } else if (viewName === 'owner') {
+          setRolePill('owner');
+          ownerView.classList.remove('hidden');
+          ownerView.classList.add('flex');
+        } else {
+          roleChoiceView.classList.remove('hidden');
+        }
+      }
+
+      document.getElementById('choose-customer-btn')?.addEventListener('click', () => showView('customer'));
+      document.getElementById('choose-owner-btn')?.addEventListener('click', () => showView('owner'));
+      document.getElementById('back-from-customer-btn')?.addEventListener('click', () => showView('choice'));
+      document.getElementById('back-from-owner-btn')?.addEventListener('click', () => showView('choice'));
+
+      switchRoleBtn?.addEventListener('click', () => {
+        showView(currentRole === 'owner' ? 'customer' : 'owner');
+      });
+
+      function setCustomerMode(register) {
+        isRegisterMode = register;
+        custModeSignin.setAttribute('aria-selected', String(!register));
+        custModeRegister.setAttribute('aria-selected', String(register));
+
+        if (register) {
+          custModeRegister.className = 'flex-1 px-3 py-2 rounded bg-primary text-on-primary transition-colors duration-state-change text-center whitespace-nowrap';
+          custModeSignin.className = 'flex-1 px-3 py-2 rounded text-on-surface-muted hover:text-on-surface transition-colors duration-state-change text-center whitespace-nowrap';
+          custNameField.classList.remove('hidden');
+          custNameField.classList.add('flex');
+          custSubmitLabel.textContent = 'Create Customer Account';
+        } else {
+          custModeSignin.className = 'flex-1 px-3 py-2 rounded bg-primary text-on-primary transition-colors duration-state-change text-center whitespace-nowrap';
+          custModeRegister.className = 'flex-1 px-3 py-2 rounded text-on-surface-muted hover:text-on-surface transition-colors duration-state-change text-center whitespace-nowrap';
+          custNameField.classList.add('hidden');
+          custNameField.classList.remove('flex');
+          custSubmitLabel.textContent = 'Continue to Storefront';
+        }
+      }
+
+      custModeSignin?.addEventListener('click', () => setCustomerMode(false));
+      custModeRegister?.addEventListener('click', () => setCustomerMode(true));
+
+      function markSurveyComplete(sourceLabel) {
+        const accountKey = 'storeplus_survey_done';
+        localStorage.setItem(accountKey, JSON.stringify({ completed: true, source: sourceLabel || null }));
+        if (onboardingStatus && sourceLabel) {
+          onboardingStatus.textContent = 'Saved "' + sourceLabel + '" for this account.';
+          onboardingStatus.classList.remove('hidden');
+        }
+        setTimeout(() => {
+          onboardingCard.classList.add('hidden');
+          onboardingCard.classList.remove('flex');
+        }, 600);
+      }
+
+      custSubmitBtn?.addEventListener('click', () => {
+        const saved = JSON.parse(localStorage.getItem('storeplus_survey_done') || 'null');
+        if (isRegisterMode && (!saved || !saved.completed)) {
+          onboardingCard.classList.remove('hidden');
+          onboardingCard.classList.add('flex');
+        }
+      });
+
+      surveyChips.forEach((chip) => {
+        chip.addEventListener('click', () => markSurveyComplete(chip.dataset.source));
+      });
+      skipOnboardingBtn?.addEventListener('click', () => markSurveyComplete(null));
+
+      document.querySelectorAll('[data-toggle-pw]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const input = document.getElementById(btn.getAttribute('data-toggle-pw'));
+          if (!input) return;
+          input.type = input.type === 'password' ? 'text' : 'password';
+        });
+      });
+
+      // Sync pill demo toggle
+      const syncBtn = document.getElementById('sync-status-btn');
+      const syncDot = document.getElementById('sync-dot');
+      const syncLabel = document.getElementById('sync-label');
+      const states = [
+        { label: 'Synced', dot: 'bg-success', pill: 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container border border-success/30 transition-colors duration-state-change whitespace-nowrap' },
+        { label: 'Pending Sync', dot: 'bg-warning', pill: 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container border border-warning/30 transition-colors duration-state-change whitespace-nowrap' },
+        { label: 'Offline', dot: 'bg-danger', pill: 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-danger-container text-on-danger-container border border-danger/30 transition-colors duration-state-change whitespace-nowrap' }
+      ];
+      let syncIdx = 0;
+      syncBtn?.addEventListener('click', () => {
+        syncIdx = (syncIdx + 1) % states.length;
+        syncBtn.className = states[syncIdx].pill;
+        syncDot.className = 'w-1.5 h-1.5 rounded-full ' + states[syncIdx].dot;
+        syncLabel.textContent = states[syncIdx].label;
+      });
+    })();
+  </script>
+</body></html>
+  
